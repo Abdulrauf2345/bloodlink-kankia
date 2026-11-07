@@ -1,0 +1,107 @@
+{% extends 'base.html' %}
+{% block title %}Notifications{% endblock %}
+{% block content %}
+<div class="container-fluid">
+  <div class="row">
+
+    <!-- Sidebar -->
+    <div class="col-md-2 sidebar py-4">
+      <h6 class="text-muted text-uppercase px-3 mb-3">Menu</h6>
+      <nav class="nav flex-column">
+        <a class="nav-link" href="{% url 'dashboard' %}">
+          <i class="fas fa-tachometer-alt"></i> Dashboard
+        </a>
+        <a class="nav-link active" href="{% url 'notifications' %}">
+          <i class="fas fa-bell"></i> Notifications
+        </a>
+      </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="col-md-10 py-4 px-4">
+      <h4 class="fw-bold mb-4">
+        <i class="fas fa-bell me-2 text-danger"></i>All Notifications
+      </h4>
+
+      {% if notifications %}
+      <div class="card shadow">
+        <div class="card-body p-0">
+          {% for notif in notifications %}
+          <div class="p-4 border-bottom d-flex align-items-start
+               {% if not notif.is_read %}bg-light{% endif %}">
+
+            <!-- Icon -->
+            <div class="me-3 fs-4">
+              {% if notif.notification_type == 'urgent' %}
+                <span class="text-danger">🚨</span>
+              {% elif notif.notification_type == 'success' %}
+                <span class="text-success">✅</span>
+              {% elif notif.notification_type == 'warning' %}
+                <span class="text-warning">⚠️</span>
+              {% else %}
+                <span class="text-info">ℹ️</span>
+              {% endif %}
+            </div>
+
+            <!-- Content -->
+            <div class="flex-grow-1">
+              <div class="d-flex justify-content-between align-items-start">
+                <strong class="d-block mb-1">{{ notif.title }}</strong>
+                <small class="text-muted ms-3">
+                  {{ notif.created_at|timesince }} ago
+                </small>
+              </div>
+              <p class="mb-2 text-muted">{{ notif.message }}</p>
+
+              <!-- Accept Button — only for blood request notifications -->
+              {% if notif.related_request %}
+                {% if notif.related_request.status == 'pending' %}
+                  {% if user.donor_profile %}
+                  <a href="{% url 'accept_request' notif.related_request.pk %}"
+                     class="btn btn-sm btn-danger mt-1">
+                    <i class="fas fa-hand-holding-heart me-1"></i>
+                    Accept This Request
+                  </a>
+                  {% endif %}
+                {% elif notif.related_request.status == 'accepted' %}
+                  {% if notif.related_request.assigned_donor.user == user %}
+                  <span class="badge bg-success mt-1 p-2">
+                    <i class="fas fa-check me-1"></i>You Accepted This Request
+                  </span>
+                  {% else %}
+                  <span class="badge bg-secondary mt-1 p-2">
+                    <i class="fas fa-user me-1"></i>Another Donor Accepted
+                  </span>
+                  {% endif %}
+                {% elif notif.related_request.status == 'fulfilled' %}
+                  <span class="badge bg-success mt-1 p-2">
+                    <i class="fas fa-heart me-1"></i>Request Fulfilled
+                  </span>
+                {% endif %}
+              {% endif %}
+
+            </div>
+
+            <!-- Unread badge -->
+            {% if not notif.is_read %}
+            <span class="badge bg-danger ms-3 align-self-start">New</span>
+            {% endif %}
+
+          </div>
+          {% endfor %}
+        </div>
+      </div>
+
+      {% else %}
+      <div class="card shadow">
+        <div class="card-body text-center py-5">
+          <i class="fas fa-bell-slash fa-3x text-muted mb-3"></i>
+          <p class="text-muted">No notifications yet.</p>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

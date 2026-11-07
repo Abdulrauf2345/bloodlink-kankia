@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+{% block title %}Blood Requests — Admin{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h4 class="fw-bold"><i class="fas fa-tint text-danger me-2"></i>All Blood Requests ({{ requests|length }})</h4>
+        <a href="{% url 'export_requests_csv' %}" class="btn btn-danger">
+            <i class="fas fa-file-pdf me-2"></i>Download PDF Report
+        </a>
+    </div>
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr>
+                            <th>#</th>
+                            <th>Patient</th>
+                            <th>Blood Group</th>
+                            <th>Units</th>
+                            <th>Urgency</th>
+                            <th>Ward</th>
+                            <th>Hospital</th>
+                            <th>Status</th>
+                            <th>Requested By</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for req in requests %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="fw-semibold">{{ req.patient_name }}</td>
+                            <td><span class="badge bg-danger">{{ req.blood_group }}</span></td>
+                            <td>{{ req.units_needed }}</td>
+                            <td>
+                                <span class="badge badge-{{ req.urgency }}">
+                                    {{ req.urgency|upper }}
+                                </span>
+                            </td>
+                            <td>{{ req.ward }}</td>
+                            <td>{{ req.hospital_name }}</td>
+                            <td>
+                                <span class="badge badge-{{ req.status }}">
+                                    {{ req.status|upper }}
+                                </span>
+                            </td>
+                            <td>{{ req.requester.get_full_name|default:req.requester.username }}</td>
+                            <td>{{ req.created_at|date:"d/m/Y" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary mt-3">
+        ← Back to Dashboard
+    </a>
+</div>
+{% endblock %}

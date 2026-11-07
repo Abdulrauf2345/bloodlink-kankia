@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+{% block title %}Hospital Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid">
+    <div class="row">
+        <!-- Sidebar -->
+        <div class="col-md-2 sidebar py-4">
+            <h6 class="text-muted text-uppercase px-3 mb-3 small fw-bold">Hospital Menu</h6>
+            <nav class="nav flex-column">
+                <a class="nav-link active" href="{% url 'hospital_dashboard' %}"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a class="nav-link" href="{% url 'create_blood_request' %}"><i class="fas fa-tint"></i> New Blood Request</a>
+                <a class="nav-link" href="{% url 'search_donors' %}"><i class="fas fa-search"></i> Search Donors</a>
+                <a class="nav-link" href="{% url 'notifications' %}"><i class="fas fa-bell"></i> Notifications</a>
+            </nav>
+        </div>
+
+        <!-- Main Content -->
+        <div class="col-md-10 py-4 px-4">
+            <div class="page-header mb-4">
+                <div class="d-flex justify-content-between">
+                    <div>
+                        <h4 class="mb-1 fw-bold">
+                            {% if hospital %}{{ hospital.hospital_name }}{% else %}Hospital Dashboard{% endif %} 🏥
+                        </h4>
+                        <p class="mb-0 opacity-75">
+                            Welcome, {{ request.user.first_name }}
+                            {% if hospital and hospital.is_verified %}
+                            <span class="badge bg-success ms-2"><i class="fas fa-check-circle me-1"></i>Verified</span>
+                            {% elif hospital %}
+                            <span class="badge bg-warning ms-2">Pending Verification</span>
+                            {% endif %}
+                        </p>
+                    </div>
+                    <a href="{% url 'create_blood_request' %}" class="btn btn-light fw-semibold">
+                        <i class="fas fa-plus me-2"></i>New Request
+                    </a>
+                </div>
+            </div>
+
+            <!-- Stats -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-4">
+                    <div class="card stat-card p-3 text-center">
+                        <div class="fs-2 fw-bold text-danger">{{ requests|length }}</div>
+                        <div class="text-muted small">Total Requests</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center" style="border-left: 4px solid #3498db;">
+                        <div class="fs-2 fw-bold text-primary">{{ pending }}</div>
+                        <div class="text-muted small">Pending</div>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card p-3 text-center" style="border-left: 4px solid #27ae60;">
+                        <div class="fs-2 fw-bold text-success">{{ fulfilled }}</div>
+                        <div class="text-muted small">Fulfilled</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Requests Table -->
+            <div class="card">
+                <div class="card-header bg-white fw-bold">
+                    <i class="fas fa-list text-danger me-2"></i>Your Blood Requests
+                </div>
+                <div class="card-body p-0">
+                    {% if requests %}
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr><th>Patient</th><th>Blood Group</th><th>Units</th><th>Urgency</th><th>Ward</th><th>Status</th><th>Date</th><th>Action</th></tr>
+                            </thead>
+                            <tbody>
+                                {% for req in requests %}
+                                <tr>
+                                    <td class="fw-semibold">{{ req.patient_name }}</td>
+                                    <td><span class="badge bg-danger">{{ req.blood_group }}</span></td>
+                                    <td>{{ req.units_needed }}</td>
+                                    <td><span class="badge badge-{{ req.urgency }}">{{ req.urgency|upper }}</span></td>
+                                    <td>{{ req.ward }}</td>
+                                    <td><span class="badge badge-{{ req.status }}">{{ req.status|upper }}</span></td>
+                                    <td>{{ req.created_at|date:"d M Y" }}</td>
+                                    <td>
+                                        <a href="{% url 'request_detail' req.pk %}" class="btn btn-sm btn-outline-primary">View</a>
+                                        {% if req.status == 'accepted' %}
+                                        <a href="{% url 'fulfill_request' req.pk %}" class="btn btn-sm btn-success">Mark Fulfilled</a>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <div class="p-5 text-center text-muted">
+                        <i class="fas fa-tint fa-3x mb-3 opacity-25"></i>
+                        <p>No blood requests yet. <a href="{% url 'create_blood_request' %}">Create one now</a></p>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

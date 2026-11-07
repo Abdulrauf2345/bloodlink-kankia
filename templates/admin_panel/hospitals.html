@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block title %}Manage Hospitals{% endblock %}
+{% block content %}
+<div class="container py-4">
+    <h4 class="fw-bold mb-4"><i class="fas fa-hospital text-danger me-2"></i>Manage Hospitals ({{ hospitals|length }})</h4>
+    <div class="card shadow">
+        <div class="card-body p-0">
+            <div class="table-responsive">
+                <table class="table table-hover mb-0">
+                    <thead class="table-dark">
+                        <tr><th>#</th><th>Hospital Name</th><th>Reg. No</th><th>Ward</th><th>Contact Person</th><th>Phone</th><th>Verified</th><th>Action</th></tr>
+                    </thead>
+                    <tbody>
+                        {% for h in hospitals %}
+                        <tr>
+                            <td>{{ forloop.counter }}</td>
+                            <td class="fw-semibold">{{ h.hospital_name }}</td>
+                            <td>{{ h.registration_number }}</td>
+                            <td>{{ h.ward }}</td>
+                            <td>{{ h.contact_person }}</td>
+                            <td>{{ h.phone }}</td>
+                            <td>
+                                <span class="badge {% if h.is_verified %}bg-success{% else %}bg-warning{% endif %}">
+                                    {% if h.is_verified %}Verified{% else %}Pending{% endif %}
+                                </span>
+                            </td>
+                            <td>
+                                <a href="{% url 'verify_hospital' h.pk %}" class="btn btn-sm {% if h.is_verified %}btn-danger{% else %}btn-success{% endif %}">
+                                    {% if h.is_verified %}Unverify{% else %}Verify{% endif %}
+                                </a>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+    <a href="{% url 'admin_dashboard' %}" class="btn btn-outline-secondary mt-3">← Back</a>
+</div>
+{% endblock %}

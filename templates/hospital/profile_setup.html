@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Hospital Profile Setup{% endblock %}
+{% block content %}
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-danger text-white">
+                    <h5 class="mb-0"><i class="fas fa-hospital me-2"></i>Hospital / Institution Profile</h5>
+                </div>
+                <div class="card-body p-4">
+                    <form method="post">
+                        {% csrf_token %}
+                        <div class="row g-3">
+                            <div class="col-12"><label class="form-label fw-semibold">Hospital Name</label>{{ form.hospital_name }}</div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Registration Number</label>{{ form.registration_number }}</div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Phone Number</label>{{ form.phone }}</div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Ward (Kankia LGA)</label>{{ form.ward }}</div>
+                            <div class="col-md-6"><label class="form-label fw-semibold">Contact Person</label>{{ form.contact_person }}</div>
+                            <div class="col-12"><label class="form-label fw-semibold">Address</label>{{ form.address }}</div>
+                        </div>
+                        <button type="submit" class="btn btn-blood px-4 mt-3">Save Profile</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

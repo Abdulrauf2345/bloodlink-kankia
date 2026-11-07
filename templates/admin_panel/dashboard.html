@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard{% endblock %}
+{% block content %}
+<div class="container-fluid">
+   <div class="row">
+    <!-- Sidebar -->
+    <div class="col-md-2 sidebar py-4">
+        <h6 class="text-muted text-uppercase px-3 mb-3 small fw-bold">Admin Panel</h6>
+        <nav class="nav flex-column">
+            <a class="nav-link active" href="{% url 'admin_dashboard' %}">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a class="nav-link" href="{% url 'admin_donors' %}">
+                <i class="fas fa-users"></i> Donors
+            </a>
+            <a class="nav-link" href="{% url 'admin_requests' %}">
+                <i class="fas fa-tint"></i> Blood Requests
+            </a>
+            <a class="nav-link" href="{% url 'admin_hospitals' %}">
+                <i class="fas fa-hospital"></i> Hospitals
+            </a>
+            <a class="nav-link" href="{% url 'export_donors_csv' %}">
+                <i class="fas fa-file-pdf"></i> Donors PDF
+            </a>
+            <a class="nav-link" href="{% url 'export_requests_csv' %}">
+                <i class="fas fa-file-pdf"></i> Requests PDF
+            </a>
+            <a class="nav-link" href="{% url 'export_summary_pdf' %}">
+                <i class="fas fa-chart-pie"></i> Summary PDF
+            </a>
+            <hr>
+            <a class="nav-link" href="/admin/">
+                <i class="fas fa-cog"></i> Django Admin
+            </a>
+        </nav>
+    </div>
+        <!-- Main -->
+        <div class="col-md-10 py-4 px-4">
+            <div class="page-header mb-4">
+                <h4 class="fw-bold mb-1">⚙️ Admin Dashboard</h4>
+                <p class="mb-0 opacity-75">BloodLink Kankia — System Overview</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="row g-3 mb-4">
+                <div class="col-md-2 col-6">
+                    <div class="card stat-card p-3 text-center">
+                        <div class="fs-2 fw-bold text-danger">{{ total_donors }}</div>
+                        <div class="text-muted small">Total Donors</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="card p-3 text-center" style="border-left:4px solid #27ae60;">
+                        <div class="fs-2 fw-bold text-success">{{ available_donors }}</div>
+                        <div class="text-muted small">Available</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="card p-3 text-center" style="border-left:4px solid #3498db;">
+                        <div class="fs-2 fw-bold text-primary">{{ total_requests }}</div>
+                        <div class="text-muted small">Requests</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="card p-3 text-center" style="border-left:4px solid #e67e22;">
+                        <div class="fs-2 fw-bold text-warning">{{ pending_requests }}</div>
+                        <div class="text-muted small">Pending</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="card p-3 text-center" style="border-left:4px solid #9b59b6;">
+                        <div class="fs-2 fw-bold" style="color:#9b59b6;">{{ fulfilled_requests }}</div>
+                        <div class="text-muted small">Fulfilled</div>
+                    </div>
+                </div>
+                <div class="col-md-2 col-6">
+                    <div class="card p-3 text-center" style="border-left:4px solid #e74c3c;">
+                        <div class="fs-2 fw-bold text-danger">{{ emergency_requests }}</div>
+                        <div class="text-muted small">Emergencies</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <!-- Blood Group Chart -->
+                <div class="col-md-5">
+                    <div class="card">
+                        <div class="card-header bg-white fw-bold">
+                            <i class="fas fa-chart-bar text-danger me-2"></i>Donors by Blood Group
+                        </div>
+                        <div class="card-body">
+                            <canvas id="bloodChart" height="220"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Requests -->
+                <div class="col-md-7">
+                    <div class="card">
+                        <div class="card-header bg-white fw-bold d-flex justify-content-between">
+                            <span><i class="fas fa-list text-danger me-2"></i>Recent Blood Requests</span>
+                            <a href="{% url 'admin_requests' %}" class="btn btn-sm btn-outline-danger">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0 table-sm">
+                                    <thead class="table-light">
+                                        <tr><th>Patient</th><th>Blood</th><th>Urgency</th><th>Status</th><th>Date</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for req in recent_requests %}
+                                        <tr>
+                                            <td>{{ req.patient_name }}</td>
+                                            <td><span class="badge bg-danger">{{ req.blood_group }}</span></td>
+                                            <td><span class="badge badge-{{ req.urgency }}">{{ req.urgency }}</span></td>
+                                            <td><span class="badge badge-{{ req.status }}">{{ req.status }}</span></td>
+                                            <td>{{ req.created_at|date:"d/m/y" }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Donors -->
+                <div class="col-12">
+                    <div class="card">
+                        <div class="card-header bg-white fw-bold d-flex justify-content-between">
+                            <span><i class="fas fa-users text-danger me-2"></i>Recent Donors</span>
+                            <a href="{% url 'admin_donors' %}" class="btn btn-sm btn-outline-danger">View All</a>
+                        </div>
+                        <div class="card-body p-0">
+                            <div class="table-responsive">
+                                <table class="table table-hover mb-0">
+                                    <thead class="table-light">
+                                        <tr><th>Name</th><th>Blood Group</th><th>Ward</th><th>Phone</th><th>Donations</th><th>Status</th></tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for donor in recent_donors %}
+                                        <tr>
+                                            <td class="fw-semibold">
+                                                {{ donor.user.get_full_name|default:donor.user.username }}
+                                            </td>
+                                            <td><span class="badge bg-danger">{{ donor.blood_group }}</span></td>
+                                            <td>{{ donor.ward }}</td>
+                                            <td>{{ donor.phone }}</td>
+                                            <td>{{ donor.total_donations }}</td>
+                                            <td>
+                                                <span class="badge {% if donor.is_available %}bg-success{% else %}bg-danger{% endif %}">
+                                                    {% if donor.is_available %}Available{% else %}Unavailable{% endif %}
+                                                </span>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+const ctx = document.getElementById('bloodChart').getContext('2d');
+new Chart(ctx, {
+    type: 'bar',
+    data: {
+        labels: [{% for s in blood_group_stats %}'{{ s.group }}',{% endfor %}],
+        datasets: [{
+            label: 'Available Donors',
+            data: [{% for s in blood_group_stats %}{{ s.count }},{% endfor %}],
+            backgroundColor: '#c0392b',
+            borderRadius: 6,
+        }]
+    },
+    options: { responsive: true, plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+</script>
+{% endblock %}

@@ -1,0 +1,51 @@
+{% extends 'base.html' %}
+{% block title %}About - BloodLink Kankia{% endblock %}
+{% block content %}
+<div style="background: linear-gradient(135deg, #7b1919, #c0392b); color: white; padding: 60px 0;">
+    <div class="container text-center">
+        <h1 class="display-5 fw-bold">🩸 About BloodLink Kankia</h1>
+        <p class="lead opacity-85">Smart Blood Donation Management System<br>Kankia Local Government Area, Katsina State, Nigeria</p>
+    </div>
+</div>
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-md-8">
+            <div class="card shadow p-4">
+                <h4 class="fw-bold text-danger">Project Overview</h4>
+                <p>BloodLink Kankia is a digital health management platform designed to bridge the critical gap between blood donors, hospitals, and patients across Kankia Local Government Area in Katsina State, Nigeria.</p>
+                <p>The system addresses the challenge of blood scarcity in rural and semi-urban communities by creating a digital registry of willing donors and enabling real-time matching with patients in need.</p>
+
+                <h5 class="fw-bold text-danger mt-4">Key Features</h5>
+                <ul>
+                    <li>Smart donor-patient matching based on blood group compatibility</li>
+                    <li>Real-time notifications to nearby compatible donors</li>
+                    <li>Emergency blood request prioritisation system</li>
+                    <li>Donation history tracking and analytics</li>
+                    <li>Hospital and donor management for administrators</li>
+                    <li>Export and reporting capabilities</li>
+                </ul>
+
+                <h5 class="fw-bold text-danger mt-4">Study Area</h5>
+                <p>Kankia LGA is one of the 34 Local Government Areas of Katsina State. The system covers all wards within the LGA, enabling hyper-local donor matching for faster blood access.</p>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow p-4 text-center mb-3" style="border-top: 4px solid #c0392b;">
+                <h6 class="fw-bold text-danger">Technology Stack</h6>
+                <ul class="list-unstyled text-muted">
+                    <li>🐍 Python / Django</li>
+                    <li>🗄️ SQLite Database</li>
+                    <li>🎨 Bootstrap 5</li>
+                    <li>📊 Chart.js</li>
+                    <li>🔐 Django Auth System</li>
+                </ul>
+            </div>
+            <div class="card shadow p-4 text-center" style="border-top: 4px solid #c0392b;">
+                <h6 class="fw-bold text-danger">Emergency Contact</h6>
+                <p class="text-muted small">For urgent blood needs in Kankia LGA, use our emergency request system or contact your nearest health facility.</p>
+                <a href="{% url 'create_blood_request' %}" class="btn btn-blood w-100">Request Blood Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
