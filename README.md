@@ -1,14 +1,14 @@
-# 🩸 BloodLink Kankia
+#  BloodLink Kankia
 ## Smart Blood Donation Management System
 ### A Case Study of General Hospital Kankia, Kankia Local Government Area, Katsina State, Nigeria
 
 ---
 
-> **"Connecting donors, hospitals, and patients digitally — saving lives one notification at a time."**
+> **"Connecting donors, hospitals, and patients digitally, saving lives one notification at a time."**
 
 ---
 
-## 📌 About The Project
+##  About The Project
 
 **BloodLink Kankia** is a fully featured web-based Smart Blood Donation Management System developed as an academic case study for General Hospital Kankia, Kankia Local Government Area, Katsina State, Nigeria.
 
@@ -16,7 +16,7 @@ The system addresses the critical challenge of blood scarcity in rural and semi-
 
 ---
 
-## 🎯 Objectives
+## Objectives
 
 - Provide a digital registry of willing blood donors across Kankia LGA
 - Enable hospitals and patients to submit blood requests electronically
@@ -27,9 +27,9 @@ The system addresses the critical challenge of blood scarcity in rural and semi-
 
 ---
 
-## ✨ Key Features
+## Key Features
 
-### 🔐 Authentication System
+### Authentication System
 - Secure user registration with role selection
 - Login and logout with session management
 - Django built-in password hashing and security
@@ -42,58 +42,58 @@ The system addresses the critical challenge of blood scarcity in rural and semi-
 | **Donor** | Register, manage profile, view notifications, accept blood requests |
 | **Hospital** | Submit blood requests, search donors, track request status |
 
-### 🩸 Smart Donor Matching
+### Smart Donor Matching
 - Automatic blood group compatibility matching using real medical rules
 - Location-aware filtering — nearby ward donors are prioritised first
 - Availability status monitoring — only available donors are surfaced
 - 8-week donation cooldown enforcement per donor
 
-### 🚨 Blood Request System
+### Blood Request System
 - Create blood requests with Normal, Urgent, or Emergency priority levels
 - Real-time request status tracking — Pending, Accepted, Fulfilled
 - Donors can accept requests directly from the platform
 - Hospitals can mark requests as fulfilled after donation
 
-### 📱 SMS Alert System (Termii API)
+### SMS Alert System (Termii API)
 - Automatic SMS sent to matching donors for Urgent and Emergency requests
 - SMS sent to hospital contact when a donor accepts their request
 - Nigerian phone number formatting — supports all networks (MTN, Airtel, Glo, 9mobile)
 - Test mode for development — prints SMS content to terminal without spending credits
 - Live mode for production — switches with a single settings change
 
-### 🔔 In-App Notification System
+### In-App Notification System
 - Real-time in-app notifications for all blood request events
 - Notification types — Info, Urgent, Success, Warning
 - Unread notification badge in navigation bar
 - Full notification history with read/unread status tracking
 
-### 📊 Admin Dashboard and Analytics
+### Admin Dashboard and Analytics
 - Live system statistics — total donors, requests, hospitals, emergency cases
 - Interactive bar chart showing donor distribution by blood group (Chart.js)
 - Recent blood requests and recent donors tables
 - Manage and toggle donor availability
 - Verify and manage registered hospitals
 
-### 📄 PDF Report Generation (ReportLab)
+### PDF Report Generation (ReportLab)
 - **Donors PDF Report** — complete donor list with blood group, ward, phone, status, total donations
 - **Blood Requests PDF Report** — all requests with urgency, status, patient details, dates
 - **System Summary PDF Report** — full system statistics with blood group breakdown table
 - All reports branded with BloodLink Kankia header, generated timestamp, and footer
 - Professional formatting with alternating row colours and styled summary cards
 
-### 🔍 Search and Filter System
+### Search and Filter System
 - Search donors by blood group using medical compatibility rules
 - Filter donors by ward across all Kankia LGA wards
 - Available donors only filter
 - Public access — anyone can search without registering
 
-### 📋 Donation History
+### Donation History
 - Individual donor donation records with date, hospital, and units donated
 - Automatic donation history creation when a request is fulfilled
 - Manual donation record entry for offline donations
 - Total donation count tracked per donor
 
-### 🛡️ Security
+### Security
 - CSRF protection on every form
 - Login required decorators on all protected views
 - Role-based route protection — admin routes locked to superusers
@@ -102,7 +102,7 @@ The system addresses the critical challenge of blood scarcity in rural and semi-
 
 ---
 
-## 🏗️ System Architecture
+## System Architecture
 
 The system follows Django's **Model-View-Template (MVT)** architectural pattern:
 
@@ -115,7 +115,7 @@ Database Layer       →  SQLite (Development) / PostgreSQL (Production)
 
 ---
 
-## 📁 Project Structure
+## Project Structure
 
 ```
 bloodbank/
@@ -167,7 +167,7 @@ bloodbank/
 
 ---
 
-## 🗄️ Database Models
+## Database Models
 
 | Model | Description |
 |-------|-------------|
@@ -180,7 +180,7 @@ bloodbank/
 
 ---
 
-## 🩸 Blood Group Compatibility Rules
+## Blood Group Compatibility Rules
 
 The system implements real medical blood group compatibility:
 
@@ -438,7 +438,7 @@ Django's ORM abstraction ensures **zero application code changes** are required 
 
 ---
 
-## 🧪 Testing Results
+## Testing Results
 
 The system passed all functional tests across every module:
 
@@ -455,7 +455,7 @@ The system passed all functional tests across every module:
 
 ---
 
-## 👨‍💻 System Information
+## System Information
 
 | Item | Details |
 |------|---------|
